@@ -1,0 +1,4 @@
+event_id,event_name,event_start,event_end,event_days,detected,detection_latency_days,lead_days_trough,protected_days,protected_value_usd,alert_days,alert_episodes,review_cost_usd,net_value_usd
+suez-2021,Suez Canal blockage (Ever Given),2021-03-23,2021-03-29,7,0,,,0,0.0,0,0,0.0,0.0
+shanghai-2022,Shanghai COVID-19 lockdown,2022-03-28,2022-05-31,65,1,1.0,60.0,14,671232.8767123288,86,13,32500.0,638732.8767123288
+red-sea-2023,Red Sea diversion,2023-12-18,2024-06-30,196,0,,,0,0.0,0,0,0.0,0.0

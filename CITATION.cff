@@ -1,0 +1,34 @@
+cff-version: 1.2.0
+message: "If you use this project, please cite it as below."
+title: "ChainSignal: Corridor Early Warning for Ports and Chokepoints"
+abstract: "A reproducible early-warning system that turns public PortWatch port-call and chokepoint-transit data into calibrated node-day stress probabilities, event replays, and an explicit review-cost model for a stylised China-EU container corridor."
+authors:
+  - name: "ChainSignal Project"
+version: 0.1.0
+date-released: 2026-12-04
+license: MIT
+keywords:
+  - supply chain
+  - early warning
+  - maritime
+  - portwatch
+  - chokepoint
+  - gradient boosting
+  - calibration
+references:
+  - type: dataset
+    title: "IMF PortWatch"
+    authors:
+      - name: "International Monetary Fund"
+    year: 2026
+    publisher:
+      name: "International Monetary Fund"
+    url: "https://portwatch.imf.org/"
+  - type: dataset
+    title: "Wikimedia Pageviews API"
+    authors:
+      - name: "Wikimedia Foundation"
+    year: 2026
+    publisher:
+      name: "Wikimedia Foundation"
+    url: "https://wikimedia.org/api/rest_v1/"

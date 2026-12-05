@@ -1,0 +1,9 @@
+event_id,event_name,node_id,node_name,kind,event_start,event_end,threshold,threshold_rule,first_alert,first_pre_alert,pre_event_lead_days,detected,detection_latency_days,lead_days_start,trough_date,lead_days_trough,alert_days_in_event,precision_in_event,max_prob_before_start,max_prob_in_event
+suez-2021,Suez Canal blockage (Ever Given),chokepoint1,Suez Canal,chokepoint,2021-03-23,2021-03-29,0.5,precision_floor,,,,0,,,2021-03-23,,0,,0.014285714285714285,0.08679245283018867
+suez-2021,Suez Canal blockage (Ever Given),__corridor__,Corridor (any event node),corridor,2021-03-23,2021-03-29,0.5,precision_floor,,,,0,,,,,0,,0.014285714285714285,0.08679245283018867
+shanghai-2022,Shanghai COVID-19 lockdown,port1188,Shanghai,port,2022-03-28,2022-05-31,0.07777777777777778,max_f1,2022-04-01,2022-03-16,12.0,1,4.0,-4.0,2022-04-29,28.0,31,0.5161290322580645,0.07868020304568529,0.1
+shanghai-2022,Shanghai COVID-19 lockdown,port824,Ningbo,port,2022-03-28,2022-05-31,0.07777777777777778,max_f1,2022-03-29,,,1,1.0,-1.0,2022-05-28,60.0,55,0.09090909090909091,0.06813186813186814,0.16666666666666666
+shanghai-2022,Shanghai COVID-19 lockdown,__corridor__,Corridor (any event node),corridor,2022-03-28,2022-05-31,0.07777777777777778,max_f1,2022-03-29,2022-03-16,12.0,1,1.0,-1.0,,,86,0.2441860465116279,0.07868020304568529,0.16666666666666666
+red-sea-2023,Red Sea diversion,chokepoint4,Bab el-Mandeb,chokepoint,2023-12-18,2024-06-30,0.15,max_f1,,,,0,,,2024-01-11,,0,,0.0648854961832061,0.11839323467230443
+red-sea-2023,Red Sea diversion,chokepoint1,Suez Canal,chokepoint,2023-12-18,2024-06-30,0.15,max_f1,,,,0,,,2024-03-12,,0,,0.04741379310344827,0.11839323467230443
+red-sea-2023,Red Sea diversion,__corridor__,Corridor (any event node),corridor,2023-12-18,2024-06-30,0.15,max_f1,,,,0,,,,,0,,0.0648854961832061,0.11839323467230443

@@ -1,0 +1,317 @@
+project:
+  name: ChainSignal
+  version: 0.1.0
+  corridor: China-EU
+  start_date: "2019-01-01"
+  end_date: "2026-11-30"
+
+data:
+  portwatch_base: "https://services9.arcgis.com/weJ1QsnbMYJlCHdG/arcgis/rest/services"
+  page_size: 1000
+  timeout: 120
+  retries: 5
+  raw_dir: "data/raw"
+  processed_dir: "data/processed"
+
+labels:
+  horizon_days: 7
+  lookback_days: 28
+  drop_threshold: 0.20
+  min_level: 5
+
+splits:
+  train_end: "2022-12-31"
+  calib_end: "2023-06-30"
+  valid_end: "2023-12-31"
+  test_end: "2026-11-30"
+
+model:
+  random_state: 42
+  max_iter: 300
+  learning_rate: 0.05
+  max_leaf_nodes: 31
+  min_samples_leaf: 40
+  l2_regularization: 1.0
+  calibration: isotonic
+
+economics:
+  annual_freight_exposure_usd: 500000000
+  reroutable_share: 0.10
+  expedite_premium: 0.15
+  stockout_margin_loss: 0.20
+  alert_review_cost_usd: 2500
+  assumed_lead_days: 5
+
+# Port and chokepoint nodes on the stylised China-EU container corridor.
+# route = chokepoints a shipment from that port must transit to reach Europe.
+nodes:
+  - id: port1188
+    name: Shanghai
+    kind: port
+    country: China
+    region: China
+    metric: portcalls_container
+    article: Port_of_Shanghai
+    route: [chokepoint11, chokepoint5, chokepoint4, chokepoint1]
+  - id: port824
+    name: Ningbo
+    kind: port
+    country: China
+    region: China
+    metric: portcalls_container
+    article: Port_of_Ningbo-Zhoushan
+    route: [chokepoint11, chokepoint5, chokepoint4, chokepoint1]
+  - id: port1189
+    name: Shekou (Shenzhen)
+    kind: port
+    country: China
+    region: China
+    metric: portcalls_container
+    article: Port_of_Shenzhen
+    route: [chokepoint5, chokepoint4, chokepoint1]
+  - id: port1069
+    name: Qingdao
+    kind: port
+    country: China
+    region: China
+    metric: portcalls_container
+    article: Port_of_Qingdao
+    route: [chokepoint11, chokepoint5, chokepoint4, chokepoint1]
+  - id: port1404
+    name: Xiamen
+    kind: port
+    country: China
+    region: China
+    metric: portcalls_container
+    article: Port_of_Xiamen
+    route: [chokepoint5, chokepoint4, chokepoint1]
+  - id: port1297
+    name: Tianjin
+    kind: port
+    country: China
+    region: China
+    metric: portcalls_container
+    article: Port_of_Tianjin
+    route: [chokepoint11, chokepoint5, chokepoint4, chokepoint1]
+  - id: port474
+    name: Hong Kong
+    kind: port
+    country: Hong Kong SAR
+    region: China
+    metric: portcalls_container
+    article: Port_of_Hong_Kong
+    route: [chokepoint5, chokepoint4, chokepoint1]
+  - id: port1201
+    name: Singapore
+    kind: port
+    country: Singapore
+    region: Southeast Asia
+    metric: portcalls_container
+    article: Port_of_Singapore
+    route: [chokepoint5, chokepoint4, chokepoint1]
+  - id: port960
+    name: Port Klang
+    kind: port
+    country: Malaysia
+    region: Southeast Asia
+    metric: portcalls_container
+    article: Port_Klang
+    route: [chokepoint5, chokepoint4, chokepoint1]
+  - id: port1269
+    name: Tanjung Pelepas
+    kind: port
+    country: Malaysia
+    region: Southeast Asia
+    metric: portcalls_container
+    article: Port_of_Tanjung_Pelepas
+    route: [chokepoint5, chokepoint4, chokepoint1]
+  - id: port254
+    name: Colombo
+    kind: port
+    country: Sri Lanka
+    region: South Asia
+    metric: portcalls_container
+    article: Port_of_Colombo
+    route: [chokepoint4, chokepoint1]
+  - id: port744
+    name: Jebel Ali
+    kind: port
+    country: United Arab Emirates
+    region: Middle East
+    metric: portcalls_container
+    article: Port_of_Jebel_Ali
+    route: [chokepoint6, chokepoint4, chokepoint1]
+  - id: port908
+    name: Piraeus
+    kind: port
+    country: Greece
+    region: Europe
+    metric: portcalls_container
+    article: Port_of_Piraeus
+    route: [chokepoint4, chokepoint1]
+  - id: port1114
+    name: Rotterdam
+    kind: port
+    country: Netherlands
+    region: Europe
+    metric: portcalls_container
+    article: Port_of_Rotterdam
+    route: [chokepoint4, chokepoint1, chokepoint8, chokepoint9]
+  - id: port57
+    name: Antwerp
+    kind: port
+    country: Belgium
+    region: Europe
+    metric: portcalls_container
+    article: Port_of_Antwerp-Bruges
+    route: [chokepoint4, chokepoint1, chokepoint8, chokepoint9]
+  - id: port446
+    name: Hamburg
+    kind: port
+    country: Germany
+    region: Europe
+    metric: portcalls_container
+    article: Port_of_Hamburg
+    route: [chokepoint4, chokepoint1, chokepoint8, chokepoint9]
+  - id: port343
+    name: Felixstowe
+    kind: port
+    country: United Kingdom
+    region: Europe
+    metric: portcalls_container
+    article: Port_of_Felixstowe
+    route: [chokepoint4, chokepoint1, chokepoint8, chokepoint9]
+  - id: port985
+    name: Le Havre
+    kind: port
+    country: France
+    region: Europe
+    metric: portcalls_container
+    article: Port_of_Le_Havre
+    route: [chokepoint4, chokepoint1, chokepoint8, chokepoint9]
+  - id: port1348
+    name: Valencia
+    kind: port
+    country: Spain
+    region: Europe
+    metric: portcalls_container
+    article: Port_of_Valencia
+    route: [chokepoint4, chokepoint1, chokepoint8]
+  - id: port387
+    name: Genoa
+    kind: port
+    country: Italy
+    region: Europe
+    metric: portcalls_container
+    article: Port_of_Genoa
+    route: [chokepoint4, chokepoint1, chokepoint8]
+  - id: port1065
+    name: Busan
+    kind: port
+    country: Korea
+    region: East Asia
+    metric: portcalls_container
+    article: Port_of_Busan
+    route: [chokepoint12, chokepoint11, chokepoint5, chokepoint4, chokepoint1]
+
+  - id: chokepoint1
+    name: Suez Canal
+    kind: chokepoint
+    country: Egypt
+    region: Chokepoint
+    metric: n_container
+    article: Suez_Canal
+    route: []
+  - id: chokepoint4
+    name: Bab el-Mandeb
+    kind: chokepoint
+    country: Yemen
+    region: Chokepoint
+    metric: n_container
+    article: Bab_el-Mandeb
+    route: []
+  - id: chokepoint5
+    name: Malacca Strait
+    kind: chokepoint
+    country: Malaysia
+    region: Chokepoint
+    metric: n_container
+    article: Strait_of_Malacca
+    route: []
+  - id: chokepoint6
+    name: Hormuz Strait
+    kind: chokepoint
+    country: Iran
+    region: Chokepoint
+    metric: n_container
+    article: Strait_of_Hormuz
+    route: []
+  - id: chokepoint7
+    name: Cape of Good Hope
+    kind: chokepoint
+    country: South Africa
+    region: Chokepoint
+    metric: n_container
+    article: Cape_of_Good_Hope
+    route: []
+  - id: chokepoint8
+    name: Gibraltar Strait
+    kind: chokepoint
+    country: Spain
+    region: Chokepoint
+    metric: n_container
+    article: Strait_of_Gibraltar
+    route: []
+  - id: chokepoint9
+    name: Dover Strait
+    kind: chokepoint
+    country: United Kingdom
+    region: Chokepoint
+    metric: n_container
+    article: Strait_of_Dover
+    route: []
+  - id: chokepoint11
+    name: Taiwan Strait
+    kind: chokepoint
+    country: Taiwan
+    region: Chokepoint
+    metric: n_container
+    article: Taiwan_Strait
+    route: []
+  - id: chokepoint12
+    name: Korea Strait
+    kind: chokepoint
+    country: Korea
+    region: Chokepoint
+    metric: n_container
+    article: Korea_Strait
+    route: []
+  - id: chokepoint14
+    name: Luzon Strait
+    kind: chokepoint
+    country: Philippines
+    region: Chokepoint
+    metric: n_container
+    article: Luzon_Strait
+    route: []
+
+events:
+  # Historical events used only for retrospective backtesting, not for training.
+  - id: suez-2021
+    name: Suez Canal blockage (Ever Given)
+    start: "2021-03-23"
+    end: "2021-03-29"
+    nodes: [chokepoint1]
+    note: "Container transits at Suez fall by more than 80% for six days."
+  - id: shanghai-2022
+    name: Shanghai COVID-19 lockdown
+    start: "2022-03-28"
+    end: "2022-05-31"
+    nodes: [port1188, port824]
+    note: "Container calls and export volumes fall through April-May 2022."
+  - id: red-sea-2023
+    name: Red Sea diversion
+    start: "2023-12-18"
+    end: "2024-06-30"
+    nodes: [chokepoint4, chokepoint1]
+    note: "Container transits at Bab el-Mandeb fall by ~80%; Cape traffic rises."

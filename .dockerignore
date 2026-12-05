@@ -1,0 +1,14 @@
+.git
+.gitignore
+.github
+.venv
+venv
+__pycache__
+*.py[cod]
+.pytest_cache
+.ruff_cache
+.ai
+data/raw
+docs
+tests
+reports/figures/pdf
