@@ -4,6 +4,17 @@ All notable changes to ChainSignal are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses
 [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+- Rebuilt the Streamlit cockpit with seven views, shared historical controls,
+  a local corridor basemap, and shareable node profiles.
+- Added searchable alert episodes, session review marks, and filtered CSV
+  exports for triage, historical scores, and policy comparisons.
+- Added a policy lab that recomputes held-out alert load and review costs at
+  the selected cutoff and compares them with the published policy.
+- Updated the weekly alert trend when the cutoff changes, distinguished
+  missing scores on the map, and packaged dashboard configuration in Docker.
+
 ## [0.1.0] - 2026-12-04
 
 ### Added

@@ -19,7 +19,7 @@
 
 > Most corridor dashboards stop at a heat map. This one stops at a calibrated probability, a review queue, a dollar of review cost, and the result that argues against its own model: public port-call data is a weak standalone early-warning signal.
 
-![ChainSignal cockpit](docs/assets/dashboard.png)
+![ChainSignal corridor overview with dated scores, status map, and alert ranking](docs/assets/dashboard.png)
 
 *The Streamlit cockpit, rendered from committed pipeline artifacts. Every number is reproducible.*
 
@@ -44,7 +44,7 @@
 | Event replay | **1 of 3** | Shanghai 2022 detected; Suez 2021 and Red Sea 2023 missed |
 | Program net | **−$321K** | Event value minus all test review |
 
-**Scope:** 31 nodes · 89,621 feature rows · 61 features · 6 model candidates · 3 event replays · 5 cockpit views. The dollar figures are **illustrative**, not audited savings.
+**Scope:** 31 nodes · 89,621 feature rows · 61 features · 6 model candidates · 3 event replays · 7 cockpit views. The dollar figures are **illustrative**.
 
 The headline is not the heat map. It is the decision: **which node is under stress, how early, and is a $2,500 review worth it?** The repository makes every step from a public API to a review queue inspectable — including the steps that did not work.
 
@@ -304,7 +304,8 @@ chainsignal/
 │   ├── models/                       # candidates, calibration, metrics
 │   ├── eval/                         # event replay, episodes, economics
 │   ├── reporting.py                  # figures + PDF
-│   └── app.py                        # Streamlit cockpit
+│   ├── dashboard/                    # cockpit pages, charts, and snapshot logic
+│   └── app.py                        # Streamlit entry point
 └── tests/                            # config, features, metrics, economics, app smoke
 ```
 
@@ -319,7 +320,7 @@ chainsignal/
 | `eval/backtest.py` | Prequential event replay with a 30-day pre-event buffer |
 | `eval/economics.py` | Episode de-duplication, threshold frontier, protected value |
 | `reporting.py` | Six figures and a five-page executive PDF |
-| `app.py` | Five-view Streamlit cockpit |
+| `app.py` and `dashboard/` | Seven-view Streamlit cockpit for monitoring, triage, and evaluation |
 
 ---
 
@@ -344,6 +345,8 @@ source .venv/bin/activate
 python -m pip install -e ".[dev,report]"
 export PYTHONPATH=src
 ```
+
+After installation, run `python -m streamlit run src/chainsignal/app.py` to open the dashboard from the committed artifacts. Data download and model reproduction are optional for dashboard use.
 
 ### 2. Download the public data
 
@@ -377,7 +380,19 @@ Or use the wrappers:
 python -m streamlit run src/chainsignal/app.py
 ```
 
-Open `http://localhost:8501`. The app reads committed artifacts in `reports/`; it does not retrain in the browser.
+Open `http://localhost:8501`. Use the sidebar to choose a historical score date and review cutoff.
+
+| View | Workflow |
+|---|---|
+| Overview | Check corridor coverage, flagged nodes, and the test-window alert trend at the active cutoff |
+| Alert inbox | Search and filter historical episodes, inspect the score timeline, mark reviews for the current session, and export the filtered queue |
+| Corridor map | Filter ports and chokepoints by score status, open a node profile, or export the snapshot |
+| Node profile | Inspect date-specific scores, vessel activity, and modeled route dependencies, with shareable node URLs and CSV export |
+| Event replay | Compare published event cutoffs, in-event alerts, detection latency, and retrospective lead |
+| Policy lab | Compare the published policy with an adjustable cutoff, cost per review, and budget across the held-out period |
+| Model evidence | Inspect held-out precision–recall, calibration, feature ablations, and the executive report |
+
+The corridor map uses bundled land geometry. [Made with Natural Earth](https://www.naturalearthdata.com/downloads/110m-physical-vectors/110m-land/).
 
 ### 5. Verify
 
